@@ -1,5 +1,7 @@
 # FlatList `onEndReached` isn't called again when the render window reaches the end without a native event
 
+Upstream issue: https://github.com/react/react-native/issues/61167
+
 Reproducer for `VirtualizedList` on `react-native@0.89.1` (also seen on 0.88.1).
 
 `_maybeCallOnEdgeReached` only fires `onEndReached` when `cellsAroundViewport.last === itemCount - 1`. Without `getItemLayout`, it only runs on native events: scroll, layout and content-size changes. `componentDidUpdate` only re-checks when `getItemLayout` is set.
